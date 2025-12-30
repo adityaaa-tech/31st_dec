@@ -1,24 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ready?</title>
+
+<style>
+:root {
+    --pink: #ec4899;
+    --violet: #a855f7;
+    --dark: #0a0f2c;
+}
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top, rgba(168,85,247,0.35), transparent 45%),
+        radial-gradient(circle at bottom, rgba(236,72,153,0.25), transparent 50%),
+        #0a0f2c;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--violet), var(--pink));
+    opacity: 0.25;
+    animation: float 8s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* ===== CONTENT ===== */
+.container {
+    text-align: center;
+    z-index: 3;
+    animation: enter 1.1s ease forwards;
+}
+@keyframes enter {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(45deg, var(--violet), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 32px;
+}
+
+/* ===== BUTTONS ===== */
+.options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 34px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    background: linear-gradient(145deg, #1e3a8a, #0f172a);
+    box-shadow: 0 0 18px rgba(168,85,247,0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 30px rgba(168,85,247,0.75);
+}
+
+/* ===== RIPPLE (BUTTON) ===== */
+.btn span {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 600ms linear;
+    background: rgba(255, 255, 255, 0.5);
+}
+@keyframes ripple {
+    to { transform: scale(4); opacity: 0; }
+}
+
+/* ===== WATERY TRANSITION OVERLAY ===== */
+.transition {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    backdrop-filter: blur(0px);
+}
+.transition.active {
+    animation: waterIn 0.7s ease forwards;
+}
+@keyframes waterIn {
+    to {
+        opacity: 1;
+        backdrop-filter: blur(14px);
+    }
+}
+
+/* ===== BUBBLE BURST ===== */
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+        rgba(255,255,255,0.9),
+        rgba(255,255,255,0.15),
+        rgba(255,255,255,0.05));
+    opacity: 0.35;
+    animation: bubbleOut 700ms ease-out forwards;
+}
+
+@keyframes bubbleOut {
+    to {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+}
+</style>
 </head>
 
-<body >
-    
-    <h1 style="text-align: center;">OPEN THE BOX</h1>
+<body>
 
-    <h2 style="text-align: center;">box getting open </h2>
+<div class="transition" id="transition"></div>
 
+<script>
+/* Floating background particles */
+for (let i = 0; i < 14; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 6 + Math.random() * 6 + "s";
+    document.body.appendChild(p);
+}
+</script>
 
-        <h1 style="text-align: center;">|</h1>
+<div class="container" id="app">
+    <h1>Are You Ready For This?</h1>
 
+    <div class="options">
+        <a href="yes.html" class="btn">Yes</a>
+        <a href="no.html" class="btn">No</a>
+    </div>
+</div>
 
-       <h1 style="color: rgb(202, 17, 26); text-align: center;">Sorry</h1>
-<h3 style="text-align: center;">Humari mafi svikar kre aur hume maaf kre</h>
+<script>
+const transition = document.getElementById("transition");
 
-  .</p>
+/* Button interaction with watery transition */
+document.querySelectorAll(".btn").forEach(btn => {
+    btn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        /* Button ripple */
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+        ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+        this.appendChild(ripple);
+
+        /* Bubble burst near button */
+        for (let i = 0; i < 6; i++) {
+            const b = document.createElement("div");
+            b.className = "bubble";
+            const s = 12 + Math.random() * 20;
+            b.style.width = s + "px";
+            b.style.height = s + "px";
+            b.style.left = e.clientX + "px";
+            b.style.top = e.clientY + "px";
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 700);
+        }
+
+        /* Activate watery screen transition */
+        transition.classList.add("active");
+
+        setTimeout(() => {
+            window.location.href = this.href;
+        }, 650);
+    });
+});
+</script>
+
 </body>
 </html>

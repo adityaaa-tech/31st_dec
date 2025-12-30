@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mail</title>
+
+<!-- Fancy handwritten-style font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ec4899;
+  --violet:#a855f7;
+  --dark:#0a0f2c;
+}
+
+/* ===== BODY ===== */
+body{
+  margin:0;
+  height:100vh;
+  background:
+    radial-gradient(circle at top, rgba(168,85,247,.25), transparent 45%),
+    radial-gradient(circle at bottom, rgba(236,72,153,.2), transparent 50%),
+    #0a0f2c;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+/* ===== BUBBLES ===== */
+.bubble{
+  position:absolute;
+  bottom:-80px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%,
+      rgba(255,255,255,.9),
+      rgba(255,255,255,.18),
+      rgba(255,255,255,.05));
+  opacity:.25;
+  filter:blur(.4px);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  to{
+    transform:translateY(-130vh) translateX(30px);
+    opacity:0;
+  }
+}
+
+/* ===== WRAPPER ===== */
+.wrapper{
+  position:relative;
+  z-index:5;
+  text-align:center;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope{
+  width:180px;
+  height:120px;
+  position:relative;
+  margin:0 auto;
+  cursor:pointer;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+}
+
+.env-body{
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(145deg,var(--violet),var(--pink));
+  box-shadow:
+    0 28px 55px rgba(0,0,0,.4),
+    inset 0 0 14px rgba(255,255,255,.25);
+  position:relative;
+  overflow:hidden;
+}
+
+.env-flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:90px solid transparent;
+  border-right:90px solid transparent;
+  border-top:60px solid rgba(255,255,255,.28);
+}
+
+.tap-badge{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:7px 18px;
+  border-radius:22px;
+  font-size:.8rem;
+  font-weight:600;
+  background:rgba(0,0,0,.28);
+  backdrop-filter:blur(6px);
+  animation:badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.1);}
+}
+
+/* ===== OPEN EFFECT ===== */
+.envelope.open{
+  animation:openPulse .45s ease forwards;
+}
+@keyframes openPulse{
+  40%{transform:scale(1.12);}
+  100%{transform:scale(1.02);}
+}
+
+/* ===== LETTER ===== */
+.letter{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translateX(-50%) translateY(70px);
+  width:300px;          /* ⬅️ slightly wider */
+  height:550px;         /* ⬅️ taller */
+  background:#f9fafb;
+  border-radius:18px;
+  box-shadow:0 30px 60px rgba(0,0,0,.45);
+  opacity:0;
+  z-index:1;
+}
+
+.letter.open{
+  animation:letterOut .9s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes letterOut{
+  to{
+    transform:translateX(-50%) translateY(-50%);
+    opacity:1;
+  }
+}
+
+/* ===== LETTER CONTENT ===== */
+.letter-content{
+  height:100%;
+  padding:24px 20px 30px;
+  overflow-y:auto;
+  font-family:'Dancing Script', cursive;
+  font-size:1.25rem;      /* ⬅️ bigger font */
+  line-height:1.45;       /* ⬅️ less spacing */
+  color:#111827;
+}
+
+/* scrollbar */
+.letter-content::-webkit-scrollbar{
+  width:4px;
+}
+.letter-content::-webkit-scrollbar-thumb{
+  background:rgba(0,0,0,.25);
+  border-radius:10px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  .letter{
+    width:270px;
+    height:500px;
+  }
+  .letter-content{
+    font-size:1.2rem;
+    line-height:1.4;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="envelope" id="envelope">
+    <div class="env-body">
+      <div class="env-flap"></div>
+      <div class="tap-badge">Tap to Open</div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="letter-content">
+Rishta yeh vo dosti haii.. <br><br>
+Jo dosti june k mahine mai shuru hui haiii..<br><br>
+July mai yeh dosti gehri hui haii.. <br><br>
+chlte chlte haar sham suhani hui haii.. <br><br>
+August mai dosti mai chandani ayi haii.. <br><br>
+11 august ko apke birthday ki sham hath mai choco lava cake layi haii.. <br><br>
+September mai hui thori vakaalat haii.. <br><br>
+Vakaalat k baad hui bhagam bhag haii..<br><br>
+October mai ayi diwali haii..<br><br>
+Apke chere pe kuch alag he chamak layi haii..<br><br>
+November mai ayi apke hath mai se mehndi ki khushboo haii..<br><br>
+Vo raat ki alag he yaadein haii..<br><br>
+December ki ayi ek alag he sugand haii..<br><br>
+Choco lava cake mai ek baar fir alag he mithaas layi haii..<br><br>
+Yeh dosti ka koi snt nhi haii.. <br><br>
+Ismai sirf sukoon aur khushi haii..<br><br>
+Is dosti mai aa k dil ko ek alag he rahat ayi haii..<br><br>
+Ki yeh dsosti zindagi bhar ka sath aur khushiyaan layi haiiii.....
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* bubbles early */
+for(let i=0;i<16;i++){
+  setTimeout(()=>{
+    const b=document.createElement("div");
+    b.className="bubble";
+    const size=18+Math.random()*28;
+    b.style.width=size+"px";
+    b.style.height=size+"px";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(10+Math.random()*8)+"s";
+    document.body.appendChild(b);
+  },i*250);
+}
+
+/* open interaction */
+const envelope=document.getElementById("envelope");
+const letter=document.getElementById("letter");
+
+envelope.addEventListener("click",()=>{
+  envelope.classList.add("open");
+  setTimeout(()=>letter.classList.add("open"),420);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy New Year</title>
+
+<style>
+:root{
+  --pink:#ec4899;
+  --violet:#a855f7;
+  --gold:#facc15;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:
+    radial-gradient(circle at top, rgba(168,85,247,.35), transparent 40%),
+    radial-gradient(circle at bottom, rgba(236,72,153,.25), transparent 45%),
+    linear-gradient(180deg,#05030f,#0b0620);
+  font-family:"Poppins",system-ui;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* ================= CONTENT ================= */
+.container{
+  text-align:center;
+  z-index:5;
+}
+
+.gradient{
+  background:linear-gradient(45deg,var(--violet),var(--pink));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.happy{font-size:2.5rem;}
+.newyear{
+  font-size:3.1rem;
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+/* ================= TIMER ================= */
+.timer{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+}
+
+.box{
+  min-width:46px;
+  padding:10px 6px;
+  font-size:1.25rem;
+  border-radius:12px;
+  background:linear-gradient(145deg,#0f172a,#020617);
+  box-shadow:0 0 18px rgba(168,85,247,.45);
+}
+
+.colon{opacity:.6;}
+
+/* ================= NEXT ================= */
+.next-btn{
+  margin-top:22px;
+  display:inline-flex;
+  gap:10px;
+  padding:13px 28px;
+  border-radius:18px;
+  font-size:1.1rem;
+  color:#fff;
+  text-decoration:none;
+  background:linear-gradient(45deg,var(--violet),var(--pink));
+  box-shadow:0 0 30px rgba(236,72,153,.6);
+}
+
+/* ================= GLOW ================= */
+.glow{
+  animation:glow 1.4s infinite alternate;
+}
+@keyframes glow{
+  to{text-shadow:0 0 45px var(--violet);}
+}
+
+/* ================= PERSON ================= */
+.person-wrapper{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:20;
+}
+.person{
+  width:170px;
+  transform:translateY(-140vh) scale(.7);
+  opacity:0;
+  filter:drop-shadow(0 35px 45px rgba(0,0,0,.7));
+  animation:drop 4.8s cubic-bezier(.22,.61,.36,1) forwards;
+  animation-delay:5.2s;
+}
+@keyframes drop{
+  to{transform:translateY(0) scale(1);opacity:1;}
+}
+
+/* ================= CONFETTI / ICONS ================= */
+.particle{
+  position:absolute;
+  top:-20px;
+  animation:fall linear forwards;
+}
+.circle{
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(45deg,var(--violet),var(--pink));
+}
+.star{
+  width:10px;height:10px;
+  background:linear-gradient(45deg,var(--pink),var(--gold));
+  clip-path:polygon(
+    50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,
+    50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.sparkle{
+  width:4px;height:18px;
+  background:linear-gradient(#fff,transparent);
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* ================= EMOJIS ================= */
+.emoji{
+  position:absolute;
+  top:-30px;
+  font-size:1.7rem;
+  animation:emojiFall 4.5s linear forwards;
+}
+@keyframes emojiFall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* ================= ROCKET FIREWORK ================= */
+.rocket{
+  position:fixed;
+  bottom:-40px;
+  width:6px;
+  height:30px;
+  background:linear-gradient(#fff,var(--pink));
+  left:50%;
+  animation:launch 1.8s ease-out forwards;
+  z-index:3;
+}
+.rocket::after{
+  content:"";
+  position:absolute;
+  bottom:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:2px;
+  height:18px;
+  background:linear-gradient(transparent,var(--pink));
+}
+
+@keyframes launch{
+  to{transform:translateY(-85vh);}
+}
+
+/* ================= BLAST ================= */
+.blast{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:explode 1.6s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:600px){
+  .happy{font-size:2.2rem;}
+  .newyear{font-size:2.7rem;}
+  .person{width:145px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="happy gradient">Happy</div>
+  <div class="newyear gradient">New Year</div>
+
+  <div class="timer">
+    <div class="box">00</div><div class="colon">:</div>
+    <div class="box">00</div><div class="colon">:</div>
+    <div class="box" id="sec">05</div>
+  </div>
+
+  <a href="mail.html" class="next-btn">Next →</a>
+</div>
+
+<div class="person-wrapper">
+  <img src="Person.png" class="person">
+</div>
+
+<script>
+let sec=5;
+const el=document.getElementById("sec");
+
+const t=setInterval(()=>{
+  sec--;
+  el.innerText="0"+sec;
+  if(sec===0){
+    el.innerText="00";
+    clearInterval(t);
+    celebrate();
+  }
+},1000);
+
+function celebrate(){
+  document.querySelector(".happy").classList.add("glow");
+  document.querySelector(".newyear").classList.add("glow");
+
+  // ROCKETS
+  for(let r=0;r<3;r++){
+    setTimeout(()=>{
+      launchRocket();
+    },r*400);
+  }
+
+  // particles
+  const types=["circle","star","sparkle"];
+  for(let i=0;i<50;i++){
+    setTimeout(()=>{
+      const d=document.createElement("div");
+      d.classList.add("particle",types[Math.floor(Math.random()*3)]);
+      d.style.left=Math.random()*100+"vw";
+      d.style.animationDuration=(2+Math.random()*2)+"s";
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(),4000);
+    },i*50);
+  }
+
+  // emojis
+  const emojis=["🎉","🎊","💖","💕","✨"];
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      const e=document.createElement("div");
+      e.className="emoji";
+      e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+      e.style.left=Math.random()*100+"vw";
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),4500);
+    },i*100);
+  }
+}
+
+function launchRocket(){
+  const rocket=document.createElement("div");
+  rocket.className="rocket";
+  rocket.style.left=Math.random()*80+10+"vw";
+  document.body.appendChild(rocket);
+
+  setTimeout(()=>{
+    rocket.remove();
+    blast(rocket.style.left);
+  },1800);
+}
+
+function blast(x){
+  for(let i=0;i<20;i++){
+    const b=document.createElement("div");
+    b.className="blast";
+    b.style.left=x;
+    b.style.top="15vh";
+    b.style.background=`linear-gradient(45deg,var(--pink),var(--gold))`;
+    b.style.setProperty("--x",(Math.random()*200-100)+"px");
+    b.style.setProperty("--y",(Math.random()*200-100)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1600);
+  }
+}
+</script>
+
+</body>
+</html>
